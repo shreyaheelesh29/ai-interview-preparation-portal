@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Database setup";
+}
+
+<section class="container py-5">
+    <div class="panel">
+        <span class="eyebrow text-primary">SQL Server setup</span>
+        <h1>Database connection required</h1>
+        <p>The portal uses SQL Server through Entity Framework Core. Install SQL Server Express LocalDB or update the connection string in <code>appsettings.json</code> to point at your SQL Server instance.</p>
+        <pre class="code-block"><code>dotnet run</code></pre>
+        <p class="mb-0 text-muted">After SQL Server is available, restart the app. The schema and starter questions will be created automatically on first run.</p>
+    </div>
+</section>

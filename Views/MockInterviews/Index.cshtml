@@ -1,0 +1,42 @@
+@model IReadOnlyList<MockInterview>
+@{
+    ViewData["Title"] = "Mock Interviews";
+}
+
+<section class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="eyebrow text-primary">Mock Interviews</span>
+            <h1 class="mb-0">Practice history</h1>
+        </div>
+        <a class="btn btn-primary" asp-action="Start">New interview</a>
+    </div>
+
+    <div class="panel">
+        @if (!Model.Any())
+        {
+            <p class="text-muted mb-0">No mock interviews yet.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Role</th><th>Type</th><th>Date</th><th>Score</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var interview in Model)
+                        {
+                            <tr>
+                                <td>@interview.Role</td>
+                                <td>@interview.InterviewType</td>
+                                <td>@interview.StartedAtUtc.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</td>
+                                <td>@interview.Score%</td>
+                                <td>@(interview.CompletedAtUtc == null ? "In progress" : "Completed")</td>
+                                <td class="text-end"><a asp-action="Details" asp-route-id="@interview.Id">Feedback</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>

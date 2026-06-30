@@ -1,0 +1,56 @@
+@model IReadOnlyList<InterviewQuestion>
+@{
+    ViewData["Title"] = "Question Bank";
+}
+
+<section class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="eyebrow text-primary">Coding Questions + HR Questions</span>
+            <h1 class="mb-0">Question bank</h1>
+        </div>
+    </div>
+
+    <form method="get" class="filter-bar mb-4">
+        <select class="form-select" name="category">
+            <option value="">All categories</option>
+            <option value="Coding">Coding</option>
+            <option value="HumanResources">HR</option>
+        </select>
+        <select class="form-select" name="difficulty">
+            <option value="">All difficulty levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Filter</button>
+    </form>
+
+    <div class="row g-4">
+        @foreach (var question in Model)
+        {
+            <div class="col-md-6">
+                <article class="question-card">
+                    <div class="d-flex justify-content-between gap-3">
+                        <span class="badge text-bg-light">@question.Category</span>
+                        <span class="text-muted small">@question.Difficulty</span>
+                    </div>
+                    <h2>@question.Title</h2>
+                    <p>@question.Prompt</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="topic-chip">@question.Topic</span>
+                        @if (!string.IsNullOrWhiteSpace(question.StarterCode))
+                        {
+                            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#code-@question.Id" type="button">Starter code</button>
+                        }
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(question.StarterCode))
+                    {
+                        <pre id="code-@question.Id" class="collapse code-block mt-3"><code>@question.StarterCode</code></pre>
+                    }
+                </article>
+            </div>
+        }
+    </div>
+</section>

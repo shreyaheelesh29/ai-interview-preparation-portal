@@ -1,0 +1,50 @@
+@model IReadOnlyList<ResumeDocument>
+@{
+    ViewData["Title"] = "Resume Upload";
+}
+
+<section class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="eyebrow text-primary">Resume Upload</span>
+            <h1 class="mb-0">ATS-style resume feedback</h1>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="panel mb-4">
+        <form asp-action="Upload" method="post" enctype="multipart/form-data" class="row g-3 align-items-end">
+            <div class="col-md-9">
+                <label class="form-label" for="resume">Upload PDF, DOC, or DOCX</label>
+                <input id="resume" class="form-control" type="file" name="resume" accept=".pdf,.doc,.docx" />
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-primary w-100" type="submit">Analyze resume</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var resume in Model)
+        {
+            <div class="col-md-6">
+                <article class="question-card">
+                    <div class="d-flex justify-content-between gap-3">
+                        <span class="fw-semibold">@resume.OriginalFileName</span>
+                        <span class="badge text-bg-success">@resume.AtsScore%</span>
+                    </div>
+                    <p class="text-muted small">@resume.UploadedAtUtc.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</p>
+                    <p class="mb-0">@resume.AnalysisSummary</p>
+                </article>
+            </div>
+        }
+    </div>
+</section>

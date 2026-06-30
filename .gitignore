@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.log
+appsettings.Production.json
+appsettings.Local.json
+*.db
+*.db-shm
+*.db-wal
+App_Data/DataProtectionKeys/*
+!App_Data/DataProtectionKeys/.gitkeep
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep

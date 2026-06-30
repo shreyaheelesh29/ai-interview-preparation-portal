@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-band">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="eyebrow">Very unique interview readiness platform</span>
+                <h1 class="display-4 fw-bold mt-3">Practice interviews with feedback that actually helps you improve.</h1>
+                <p class="lead text-white-75 mt-3">Mock interviews, coding prompts, HR questions, resume analysis, and a progress dashboard in one ASP.NET Core portal.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-accent btn-lg" asp-controller="Account" asp-action="Register">Start practicing</a>
+                    <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Login">Login</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-panel">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-semibold">Readiness score</span>
+                        <span class="badge text-bg-success">Live</span>
+                    </div>
+                    <div class="score-ring mx-auto">87</div>
+                    <div class="row text-center mt-4 g-3">
+                        <div class="col-4"><strong>42</strong><span>Questions</span></div>
+                        <div class="col-4"><strong>12</strong><span>Mocks</span></div>
+                        <div class="col-4"><strong>91%</strong><span>Resume</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-tile">
+                <span class="feature-icon">01</span>
+                <h2>Mock Interviews</h2>
+                <p>Run role-specific practice interviews and get scoring across clarity, structure, depth, and reasoning.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-tile">
+                <span class="feature-icon">02</span>
+                <h2>Coding and HR</h2>
+                <p>Practice technical problems, system design, behavioral prompts, collaboration stories, and motivation questions.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-tile">
+                <span class="feature-icon">03</span>
+                <h2>Resume + Progress</h2>
+                <p>Upload resumes for ATS-style guidance and track your interview score trend over time with Chart.js.</p>
+            </div>
+        </div>
+    </div>
+</section>

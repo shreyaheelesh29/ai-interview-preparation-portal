@@ -1,0 +1,35 @@
+@model StartInterviewViewModel
+@{
+    ViewData["Title"] = "Start Mock Interview";
+}
+
+<section class="container py-4">
+    <div class="form-panel">
+        <span class="eyebrow text-primary">AI Feedback</span>
+        <h1>Start a mock interview</h1>
+        <form asp-action="Start" method="post" class="vstack gap-3 mt-3">
+            <div>
+                <label asp-for="Role" class="form-label"></label>
+                <input asp-for="Role" class="form-control" placeholder="Backend Developer, Full Stack Engineer..." />
+                <span asp-validation-for="Role" class="text-danger small"></span>
+            </div>
+            <div>
+                <label asp-for="InterviewType" class="form-label"></label>
+                <select asp-for="InterviewType" class="form-select">
+                    <option>Mixed</option>
+                    <option>Coding</option>
+                    <option>HR</option>
+                </select>
+            </div>
+            <div>
+                <label asp-for="Difficulty" class="form-label"></label>
+                <select asp-for="Difficulty" class="form-select" asp-items="Html.GetEnumSelectList<DifficultyLevel>()"></select>
+            </div>
+            <button class="btn btn-primary" type="submit">Generate interview</button>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

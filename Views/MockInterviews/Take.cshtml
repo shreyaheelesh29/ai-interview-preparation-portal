@@ -1,0 +1,38 @@
+@model TakeInterviewViewModel
+@{
+    ViewData["Title"] = "Take Interview";
+}
+
+<section class="container py-4">
+    <div class="mb-4">
+        <span class="eyebrow text-primary">@Model.Role</span>
+        <h1>Answer each prompt</h1>
+    </div>
+
+    <form asp-action="Submit" method="post" class="vstack gap-4">
+        <input asp-for="InterviewId" type="hidden" />
+        @for (var i = 0; i < Model.Questions.Count; i++)
+        {
+            <article class="question-card">
+                <input asp-for="Questions[i].QuestionId" type="hidden" />
+                <input asp-for="Questions[i].Title" type="hidden" />
+                <input asp-for="Questions[i].Prompt" type="hidden" />
+                <input asp-for="Questions[i].Topic" type="hidden" />
+                <input asp-for="Questions[i].Category" type="hidden" />
+                <div class="d-flex justify-content-between gap-3">
+                    <span class="badge text-bg-light">@Model.Questions[i].Category</span>
+                    <span class="topic-chip">@Model.Questions[i].Topic</span>
+                </div>
+                <h2>@Model.Questions[i].Title</h2>
+                <p>@Model.Questions[i].Prompt</p>
+                <textarea asp-for="Questions[i].Answer" class="form-control" rows="6" placeholder="Write your answer here..."></textarea>
+                <span asp-validation-for="Questions[i].Answer" class="text-danger small"></span>
+            </article>
+        }
+        <button class="btn btn-primary btn-lg" type="submit">Submit for feedback</button>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
